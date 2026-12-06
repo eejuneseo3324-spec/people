@@ -11,7 +11,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
     background: #f3f5f9;
     color: #111827;
-    line-height: 1.6;
+    line-height: 1.65;
   }
   .wrap {
     max-width: 720px;
@@ -104,11 +104,11 @@
 <div class="wrap">
   <div class="card">
     <div class="top">
-      <span class="badge" id="badge">1 / 1</span>
+      <span class="badge" id="badge">문제 로딩 중</span>
       <span id="score">맞힌 개수: 0</span>
     </div>
 
-    <div class="hint-box" id="clue"></div>
+    <div class="hint-box" id="clue">문제를 불러오는 중입니다...</div>
 
     <input type="text" id="answerInput" placeholder="인물 이름을 입력하세요" onkeydown="if(event.key==='Enter') checkAnswer()" />
 
@@ -124,6 +124,65 @@
 
 <script>
 const PEOPLE = [
-  {
-    ch: "17차시",
-    clue: "1947년 3월,
+  { ch: "17차시", clue: "1947년 3월, 그리스와 튀르키예의 공산주의 침투를 막기 위해 4억 달러 차관 제공과 군사 고문 파견을 요청하며 냉전 체제를 본격화한 미국 대통령.", answer: "트루먼", keywords: ["트루먼"] },
+  { ch: "18차시", clue: "1945년 8월 15일 조선 건국 동맹을 중심으로 좌익과 우익을 아울러 조선 건국 준비 위원회(건준)를 조직했고, 이후 좌우 합작 운동도 추진한 인물.", answer: "여운형", keywords: ["여운형"] },
+  { ch: "18차시", clue: "1945년 9월 9일 포고령 제1호를 통해 북위 38도 이남의 조선 영토와 인민에 대한 통치 권한을 선언한 태평양 미 육군 총사령관.", answer: "맥아더", keywords: ["맥아더"] },
+  { ch: "18차시", clue: "광복 직후 건준 활동에 비판적이었던 우익 세력 중심 정당인 한국 민주당의 대표적 인물들.", answer: "김성수, 송진우", keywords: ["김성수", "송진우"] },
+  { ch: "18차시", clue: "광복 직후 사회주의자들이 재건한 조선 공산당(이후 남조선노동당)의 대표적 인물.", answer: "박헌영", keywords: ["박헌영"] },
+  { ch: "19차시", clue: "모스크바 3국 외상 회의 결정 이후 처음에는 신탁 통치에 반대했으나 결정 사항을 파악한 뒤 총체적 지지로 입장을 바꾼 좌익 세력 측 인물.", answer: "박헌영", keywords: ["박헌영"] },
+  { ch: "20차시", clue: "1946년 6월 3일 정읍에서 미·소 공동 위원회 재개가 어렵다면 남한만이라도 임시 정부나 위원회 같은 것을 조직하자고 주장한 인물.", answer: "이승만", keywords: ["이승만"] },
+  { ch: "20차시", clue: "1946년 좌우 합작 위원회를 조직하여 좌우 합작 7원칙을 발표하는 데 앞장선 중도 세력 인물들.", answer: "여운형, 김규식", keywords: ["여운형", "김규식"] },
+  { ch: "20차시", clue: "“나는 통일된 조국을 건설하려다가 38선을 베고 쓰러질지언정 단독 정부를 세우는 데는 협력하지 아니하겠다.”라고 밝히고 1948년 4월 평양 남북 협상에 참여한 인물들.", answer: "김구, 김규식", keywords: ["김구", "김규식"] },
+  { ch: "21차시", clue: "1948년 8월 15일 대한민국 정부 수립 국민 축하식 기념사에서 40여 년 독립 투쟁의 결실이 표현되었다고 말한 초대 대통령.", answer: "이승만", keywords: ["이승만"] },
+  { ch: "22차시", clue: "6·25 전쟁 당시 학도 의용군으로 참전하여 포항 전투에서 전사했으며, 같은 피를 나눈 동족을 죽인 아픔을 담은 어머니께 보내는 편지가 발견된 학생.", answer: "이우근", keywords: ["이우근"] },
+  { ch: "22차시", clue: "제주 4·3 사건 당시 제주도 국방 경비대 9연대장으로서 무장대 총책 김달삼과 평화 협상을 벌였으나 강경 진압을 거부하다가 해임된 인물.", answer: "김익렬", keywords: ["김익렬"] },
+  { ch: "22차시", clue: "독립군 출신의 성산포 경찰서장으로, 제주 4·3 사건 당시 학살 독촉 명령서에 ‘부당하므로 불이행’이라고 써 보내며 학살 명령을 거부한 인물.", answer: "문형순", keywords: ["문형순"] },
+  { ch: "22차시", clue: "1978년 제주 4·3 사건 당시 민간인 희생과 후유증을 다룬 소설 「순이삼촌」을 발표한 작가.", answer: "현기영", keywords: ["현기영"] },
+  { ch: "23차시", clue: "1956년 제3대 대통령 선거에 무소속으로 출마해 경쟁자로 떠올랐고 진보당을 창당했으나, 진보당 사건(1958~1959)으로 사형을 당했고 2011년 재심에서 무죄 판결을 받은 인물.", answer: "조봉암", keywords: ["조봉암"] },
+  { ch: "24차시", clue: "1960년 3·15 부정 선거에서 이승만 정권과 자유당이 부통령으로 당선시키려 대대적인 선거 부정을 저지른 인물.", answer: "이기붕", keywords: ["이기붕"] },
+  { ch: "24차시", clue: "1960년 3·15 부정 선거 반대 시위에 참여했다가 실종된 뒤 최루탄에 맞아 숨진 채 마산 앞바다에서 시신이 발견된 마산상고 학생.", answer: "김주열", keywords: ["김주열"] },
+  { ch: "24차시", clue: "4·19 혁명 이후 대통령 권한 대행으로서 과도 정부를 이끌었던 인물.", answer: "허정", keywords: ["허정"] },
+  { ch: "24차시", clue: "제3차 개헌 이후 치러진 총선거 뒤 제4대 대통령으로 선출된 인물과 국무총리로 인준된 인물.", answer: "윤보선, 장면", keywords: ["윤보선", "장면"] },
+  { ch: "25차시", clue: "1961년 5월 16일 군사 정변을 일으켜 권력을 장악하고, 이후 제5차 개헌을 거쳐 대통령에 당선된 인물.", answer: "박정희", keywords: ["박정희"] },
+  { ch: "25차시", clue: "1962년 한·일 협정 추진 과정에서 일본 외무상 오히라와 비밀 합의 내용을 기록한 메모를 남긴 당시 중앙정보부장.", answer: "김종필", keywords: ["김종필"] },
+  { ch: "26차시", clue: "1979년 10·26 사태 이후 12·12 군사 반란과 5·17 비상계엄 확대 조치 등을 통해 권력을 장악한 신군부 중심 인물.", answer: "전두환", keywords: ["전두환"] },
+  { ch: "26차시", clue: "1980년 5·18 민주화 운동의 고통과 기억을 그린 소설 「소년이 온다」를 쓴 작가.", answer: "한강", keywords: ["한강"] },
+  { ch: "27차시", clue: "1973년 중앙정보부에 의해 일본에서 납치되었고, 1976년 3·1 민주 구국 선언을 발표한 인물 중 한 명이자 1985년 민주화 추진 협의회·신한민주당 창당에 참여한 정치인.", answer: "김대중", keywords: ["김대중"] },
+  { ch: "27차시", clue: "1976년 3월 1일 명동 성당에서 김대중 등과 함께 유신 체제 비판, 긴급 조치 철폐, 박정희 정권 퇴진을 요구하는 3·1 민주 구국 선언을 발표한 인물.", answer: "함석헌", keywords: ["함석헌"] },
+  { ch: "27차시", clue: "1979년 YH 무역 사건과 부·마 민주항쟁 과정에서 신민당 총재로서 국회의원에서 제명된 인물.", answer: "김영삼", keywords: ["김영삼"] },
+  { ch: "27차시", clue: "1979년 10월 26일 박정희 대통령을 피살한 당시 중앙정보부장.", answer: "김재규", keywords: ["김재규"] },
+  { ch: "27차시", clue: "1987년 1월 경찰의 고문으로 사망한 대학생으로, 사건의 은폐·조작 폭로가 6월 민주항쟁의 발단이 된 인물.", answer: "박종철", keywords: ["박종철"] },
+  { ch: "27차시", clue: "1987년 6월 9일 시위 중 경찰이 쏜 최루탄에 맞아 빈사 상태에 빠진 대학생으로, 6월 민주항쟁이 전국적으로 확산되는 계기가 된 인물.", answer: "이한열", keywords: ["이한열"] },
+  { ch: "27차시", clue: "1987년 6월 29일 여당 대통령 후보로서 직선제 개헌 수용 등을 담은 6·29 선언을 발표한 인물.", answer: "노태우", keywords: ["노태우"] }
+];
+
+let idx = 0;
+let score = 0;
+let checkedCurrent = false;
+
+function normalize(str) {
+  return str.replace(/\s+/g, "").replace(/[·,./()"'“”‘’]/g, "").toLowerCase();
+}
+
+function render() {
+  if (!PEOPLE.length) return;
+  const item = PEOPLE[idx];
+  checkedCurrent = false;
+  document.getElementById("badge").textContent = `${item.ch} · ${idx + 1} / ${PEOPLE.length}`;
+  document.getElementById("score").textContent = `맞힌 개수: ${score}`;
+  document.getElementById("clue").textContent = item.clue;
+  const input = document.getElementById("answerInput");
+  input.value = "";
+  const box = document.getElementById("resultBox");
+  box.className = "result";
+  box.innerHTML = "";
+}
+
+function checkAnswer() {
+  const item = PEOPLE[idx];
+  const raw = document.getElementById("answerInput").value.trim();
+  const normInput = normalize(raw);
+  const box = document.getElementById("resultBox");
+
+  if (!normInput) {
+    box.class
