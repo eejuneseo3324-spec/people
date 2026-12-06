@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>운정고 한국사2 인물 맞추기</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f3f5f9;
+    color: #111827;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: #4b5563;
+  }
+  .badge {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+  .hint-box {
+    background: #f9fafb;
+    border-left: 4px solid #2563eb;
+    padding: 14px;
+    border-radius: 8px;
+    white-space: pre-line;
+    margin-bottom: 16px;
+    font-size: 0.98rem;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  .btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .btn-check {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .btn-next {
+    background: #e5e7eb;
+    color: #111827;
+  }
+  .result {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    display: none;
+  }
+  .result.ok {
+    display: block;
+    background: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+  }
+  .result.no {
+    display: block;
+    background: #fee2e2;
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="top">
+      <span class="badge" id="badge">1 / 1</span>
+      <span id="score">맞힌 개수: 0</span>
+    </div>
+
+    <div class="hint-box" id="clue"></div>
+
+    <input type="text" id="answerInput" placeholder="인물 이름을 입력하세요" onkeydown="if(event.key==='Enter') checkAnswer()" />
+
+    <div class="btns">
+      <button class="btn-check" onclick="checkAnswer()">정답 확인</button>
+      <button class="btn-next" onclick="nextQuestion()">다음 인물</button>
+      <button class="btn-next" onclick="randomQuestion()">랜덤</button>
+    </div>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+</div>
+
+<script>
+const PEOPLE = [
+  {
+    ch: "17차시",
+    clue: "1947년 3월,
